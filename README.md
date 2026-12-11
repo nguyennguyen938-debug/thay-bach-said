@@ -48,6 +48,10 @@ python ~/.claude/skills/thay-bach-said/scripts/paper_qa.py --tex <thư mục ngu
 
 Script in PASS, FAIL hoặc REVIEW cho từng phép kiểm và trả mã thoát 1 nếu có FAIL. Lỗ trắng, ô bảng ngắt dòng và độ dễ đọc của intro vẫn phải xem bằng mắt.
 
+## Thêm luật mới
+
+Làm theo mục "Cập nhật skill" trong `SKILL.md`. Tóm tắt: ý mới trùng luật cũ thì không thêm, ý mở rộng thì sửa trong luật cũ, chỉ ý thật sự mới mới thành luật mới và đánh số tiếp. Luật chỉ áp dụng cho một loại bài thì ghi rõ "Chỉ áp dụng cho: ..." ngay dưới tiêu đề luật.
+
 ## Cấu trúc
 
 - `SKILL.md`: ràng buộc, 12 luật, quy trình sửa, ngoại lệ, khuôn báo cáo.

@@ -1,6 +1,6 @@
 ---
 name: thay-bach-said
-description: Sửa phần trình bày và cách viết của một bài báo LaTeX (ACM sigconf, MobiSys và hội nghị tương tự) theo 12 luật trình bày của thầy Bách, kèm script kiểm tự động. Các luật gồm không lỗ trắng, hình và bảng cùng trang với chỗ nhắc, ô bảng một dòng, hình nhiều hình ít chữ, intro dễ đọc, đóng góp đánh số, câu dẫn cho section, tiêu đề một dòng, không dấu chấm phẩy, không gạch ngang, khai báo LLM đúng một câu trong Acknowledgments, kết quả ở abstract và intro mỗi câu một số. Dùng skill này khi người dùng nói sửa trình bày, fix trình bày bài, làm đẹp paper trước khi nộp, kiểm bố cục paper, soát PDF trước khi nộp lại, soạn prompt fix paper cho agent khác, hoặc gửi ảnh chụp trang bài kèm góp ý, kể cả khi họ không nhắc tên skill. Không dùng để sửa số liệu, chạy thí nghiệm hay mock review nội dung khoa học.
+description: Sửa phần trình bày và cách viết của một bài báo LaTeX (ACM sigconf, MobiSys và hội nghị tương tự) theo 12 luật trình bày của thầy Bách, kèm script kiểm tự động. Các luật gồm không lỗ trắng, hình và bảng cùng trang với chỗ nhắc, ô bảng một dòng, hình nhiều hình ít chữ, intro dễ đọc, đóng góp đánh số, câu dẫn cho section, tiêu đề một dòng, không dấu chấm phẩy, không gạch ngang, khai báo LLM đúng một câu trong Acknowledgments, kết quả ở abstract và intro mỗi câu một số. Dùng skill này khi người dùng nói sửa trình bày, fix trình bày bài, làm đẹp paper trước khi nộp, kiểm bố cục paper, soát PDF trước khi nộp lại, soạn prompt fix paper cho agent khác, hoặc gửi ảnh chụp trang bài kèm góp ý, kể cả khi họ không nhắc tên skill. Cũng dùng khi người dùng muốn thêm luật, góp ý mới hay lỗi mới vào skill này. Không dùng để sửa số liệu, chạy thí nghiệm hay mock review nội dung khoa học.
 ---
 
 # Sửa trình bày paper
@@ -24,6 +24,8 @@ Kết quả cần có: một PDF mới trên nhánh git riêng, qua hết các p
 - **Làm trên một nhánh git mới. Không commit hay push khi chưa được bảo.**
 
 ## Mười hai luật
+
+Cả 12 luật áp dụng cho mọi bài. Luật thêm sau chỉ áp dụng cho một loại bài thì có dòng "Chỉ áp dụng cho" ngay dưới tiêu đề (xem mục Cập nhật skill).
 
 ### Bố cục (đợt 1)
 
@@ -50,6 +52,7 @@ Kết quả cần có: một PDF mới trên nhánh git riêng, qua hết các p
 ### 1. Chuẩn bị
 
 - Đọc README hay CLAUDE.md của repo để biết lệnh build, file chính, quy ước giới hạn trang, và file nào do script sinh ra (thường trong `generated/`) cùng script sinh nó.
+- Xác định loại bài (có phụ lục không, có định lý không, nộp hội nghị nào, single hay double-blind) để biết luật nào có dòng "Chỉ áp dụng cho" cần làm. Luật bỏ qua vì bài ngoài phạm vi thì ghi vào báo cáo.
 - Tạo nhánh mới. Chép thư mục nguồn sang scratchpad làm bản "trước", giữ một bản PDF cũ ngoài thư mục build.
 - Build rồi chạy script kiểm để có số liệu "trước":
 
@@ -119,6 +122,8 @@ Nếu người dùng muốn một prompt để dán cho agent khác (repo khác,
 - Acknowledgments chỉ còn câu bắt buộc
 - Câu nhắc AI còn lại và lý do giữ (hoặc câu đang chờ người dùng quyết)
 
+### Luật bỏ qua vì bài ngoài phạm vi (nếu có)
+
 ### Chưa sửa được và lý do
 
 ### Kết quả kiểm
@@ -127,6 +132,46 @@ Nếu người dùng muốn một prompt để dán cho agent khác (repo khác,
 ### Abstract mới (nếu đổi)
 <chữ thuần, nhắc cập nhật HotCRP>
 ```
+
+## Cập nhật skill
+
+Dùng mục này khi người dùng muốn thêm góp ý mới, luật mới hay lỗi mới gặp vào skill. Đọc hết `SKILL.md` và hai file trong `references/` trước khi sửa.
+
+### Không trùng bản cũ
+
+Đối chiếu từng ý mới với ràng buộc cứng, các luật, mục ngoại lệ và `references/loi-chung.md`, rồi xếp vào một trong bốn trường hợp:
+
+| Trường hợp | Làm gì |
+|---|---|
+| Đã có, cùng nghĩa (kể cả khác lời) | Không thêm. Báo người dùng ý đó đã nằm ở luật hay mục nào |
+| Mở rộng hay làm rõ một luật cũ | Sửa ngay trong luật cũ, không tạo luật mới |
+| Ngược với luật cũ | Không tự chọn. Hỏi người dùng, sửa luật cũ theo câu trả lời và ghi ngày đổi |
+| Thật sự mới | Thêm thành luật mới, đánh số tiếp theo |
+
+Không đánh số lại luật cũ, vì báo cáo, prompt và ghi chú cũ trỏ tới luật theo số. Lỗi mới gặp thì thêm một dòng vào đúng bảng trong `references/loi-chung.md`. Lỗi đã có thì chỉ bổ sung bài vào cột "Gặp ở", hoặc cách sửa mới vào cột cuối.
+
+### Ghi rõ phạm vi áp dụng
+
+Mười hai luật hiện có áp dụng cho mọi bài. Luật mới chỉ áp dụng cho một loại bài nhất định thì ghi ngay sau tiêu đề in đậm của luật:
+
+> **Chỉ áp dụng cho:** <loại bài và dấu hiệu nhận ra>
+
+Ví dụ loại bài: bài có phụ lục, bài có định lý và chứng minh, bài nộp một hội nghị cụ thể, bài double-blind. Mô tả bằng dấu hiệu kiểm được, như có `\appendix`, có môi trường `theorem`, tên hội nghị trong CFP, không mô tả mơ hồ. Người dùng chưa nói rõ phạm vi thì hỏi, không tự coi là áp dụng cho mọi bài.
+
+### Ghi nguồn
+
+Mỗi luật mới ghi đợt góp ý, ngày và người góp ý. Thêm đợt mới vào đoạn giới thiệu ở đầu file, đặt luật mới dưới một tiêu đề đợt mới (ví dụ "### Trích dẫn (đợt 3)"). Prompt gốc của đợt mới chép nguyên văn vào `references/prompts-goc.md`.
+
+### Sửa đồng bộ
+
+- Số luật ở mọi chỗ nhắc tới: `description`, đoạn giới thiệu, tiêu đề mục luật, khuôn báo cáo, README nếu có.
+- `description`: thêm tên luật mới vào danh sách luật, giữ dưới 1024 ký tự.
+- Luật kiểm tự động được thì thêm phép kiểm vào `scripts/paper_qa.py` và thử với một ca đúng, một ca sai. Không kiểm tự động được thì thêm vào đoạn liệt kê những thứ phải xem bằng mắt ở bước 3 của quy trình.
+- Luật có phạm vi thì script chỉ chạy phép kiểm đó khi bài thuộc phạm vi, và in rõ là đã bỏ qua khi bài ngoài phạm vi.
+
+### Kiểm sau khi sửa
+
+Chạy `paper_qa.py` trên một bài thật để chắc script không hỏng. Tìm dấu gạch ngang dài hay vừa trong mọi file đã sửa. Nếu skill có bản công khai, ẩn tên bài và chi tiết chưa công bố trước khi đẩy lên, không chép thẳng bản trên máy.
 
 ## Tài nguyên
 
